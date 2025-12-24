@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Polen Soundboard 🇵🇱🎶🍻✈️🥂</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #001f4d, #003366);
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+h1 {
+    margin-top: 20px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+button {
+    padding: 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: gold;
+    color: #111;
+    font-weight: bold;
+    transition: 0.2s;
+    width: 100%;
+}
+button:hover {
+    background-color: #ffdd33;
+}
+.stop {
+    background-color: red;
+    color: white;
+    font-weight: bold;
+}
+@media screen and (max-width: 800px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media screen and (max-width: 500px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<h1>Polen Soundboard 🇵🇱🎶🍻✈️🥂</h1>
+<div class="grid">
+<button onclick="play('sounds/cabin_chime_double.mp3')">🔔 Cabine Chime</button>
+<button onclick="play('sounds/cheers.mp3')">🥂 Cheers</button>
+<button onclick="play('sounds/beer_open.mp3')">🍺 Beer Open</button>
+<button onclick="play('sounds/beer_can_open.mp3')">🍻 Beer Can Open</button>
+<button onclick="play('sounds/folklore.mp3')">🎵 Folklore</button>
+<button onclick="play('sounds/disco_party.mp3')">💃 Disco Party</button>
+<button onclick="play('sounds/agnieszka.mp3')">🗣️ Agnieszka</button>
+<button onclick="play('sounds/come_in_boys.mp3')">🚪 Come in Boys</button>
+<button onclick="play('sounds/kurwa.mp3')">💬 Kurwa</button>
+<button onclick="play('sounds/bober_kurwa.mp3')">💬 Bober Kurwa</button>
+<button onclick="play('sounds/dark_stewardess.mp3')">✈️ Dark Stewardess</button>
+<button onclick="play('sounds/shots.mp3')">🥃 Shots</button>
+<button onclick="play('sounds/maja.mp3')">🗣️ Maja</button>
+<button onclick="play('sounds/bakfiets.mp3')">🚲🍾 Bakfiets</button> <!-- Emoji aangepast -->
+<button class="stop" onclick="stopAll()">⏸</button>
+</div>
+
+<script>
+let audios = [];
+function play(src) {
+    const a = new Audio(src);
+    audios.push(a);
+    a.play();
+}
+function stopAll() {
+    audios.forEach(a => { a.pause(); a.currentTime = 0; });
+    audios = [];
+}
+</script>
+</body>
+</html>
